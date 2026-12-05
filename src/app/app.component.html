@@ -1,0 +1,103 @@
+<header class="topbar">
+  <nav class="nav container" aria-label="Main navigation">
+    <button class="brand" type="button" (click)="scrollTo('home')" aria-label="Together Against Cancer home">
+      <span class="ribbon">🎗️</span>
+      <span>Together <strong>Against Cancer</strong></span>
+    </button>
+
+    <button class="menu-button" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen">
+      <span></span><span></span><span></span>
+      <span class="sr-only">Toggle menu</span>
+    </button>
+
+    <div class="nav-links" [class.open]="menuOpen">
+      <button type="button" (click)="scrollTo('home')">Home</button>
+      <button type="button" (click)="scrollTo('about')">About</button>
+      <button type="button" (click)="scrollTo('cancers')">Cancer Types</button>
+      <button type="button" (click)="scrollTo('support')">Patient Support</button>
+      <button class="help-button" type="button" (click)="scrollTo('support')">Get Help</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="hero-shape shape-one"></div>
+    <div class="hero-shape shape-two"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">Together Against Cancer</div>
+        <h1>Know Cancer.<br><span>Fight Cancer.</span><br>Save Lives.</h1>
+        <p>Awareness, prevention, early diagnosis and patient support—all in one place.</p>
+        <div class="hero-actions">
+          <button class="primary-button" type="button" (click)="scrollTo('cancers')">Learn About Cancer <span>→</span></button>
+          <button class="text-button" type="button" (click)="scrollTo('support')"><span class="play">▶</span> Find Support</button>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="People standing together in support">
+        <div class="sun"></div>
+        <div class="leaf leaf-one">🍃</div>
+        <div class="leaf leaf-two">🌿</div>
+        <div class="person person-left"><span class="head"></span><span class="body"></span></div>
+        <div class="person person-center"><span class="head"></span><span class="body"></span></div>
+        <div class="person person-right"><span class="head"></span><span class="body"></span></div>
+        <div class="ribbon-card"><span>🎗️</span><strong>Hope Together</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="mission-section">
+    <div class="container mission-grid">
+      <div class="mission-label"><span>01</span><p>Our Mission</p></div>
+      <div class="mission-copy">
+        <h2>Early detection creates<br><span>better possibilities.</span></h2>
+        <p>Cancer is one of the major health challenges affecting millions of people worldwide. However, awareness, healthy lifestyle choices, timely screening and early diagnosis can make a significant difference.</p>
+        <p>Our mission is to provide reliable cancer-related information, encourage early detection, support patients and families, and spread hope throughout communities.</p>
+        <button class="outline-button" type="button" (click)="scrollTo('cancers')">Explore prevention →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="cancers" class="cancer-section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">Knowledge empowers</div>
+          <h2>Understand Cancer</h2>
+        </div>
+        <p>Learn about common cancer types, symptoms, risk factors and the importance of screening.</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="cancer-card" *ngFor="let cancer of cancerTypes">
+          <div class="card-icon">{{ cancer.icon }}</div>
+          <h3>{{ cancer.name }}</h3>
+          <p>{{ cancer.description }}</p>
+          <button type="button" [attr.aria-label]="'Learn more about ' + cancer.name">Learn more <span>→</span></button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="support" class="support-section">
+    <div class="container support-card">
+      <div>
+        <div class="eyebrow light">You are not alone</div>
+        <h2>Support is always<br>within reach.</h2>
+      </div>
+      <div class="support-copy">
+        <p>For questions about screening or support resources, speak with a qualified healthcare professional or your local cancer support organization.</p>
+        <a class="support-button" href="mailto:support@example.org">Find Patient Support</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="brand footer-brand"><span class="ribbon">🎗️</span><span>Together <strong>Against Cancer</strong></span></div>
+    <p>Early Detection. Better Treatment. Hope for Everyone.</p>
+    <p class="disclaimer">Educational information only — not a substitute for professional medical advice.</p>
+  </div>
+</footer>
